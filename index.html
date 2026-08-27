@@ -2,57 +2,106 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Desafio do Vôlei</title>
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<h1>🏐 Desafio do Vôlei</h1>
+<main class="app-shell">
+<header class="hero">
+<div class="eyebrow">TREINO INTERATIVO · VÔLEI</div>
+<h1>Desafio do Vôlei <span aria-hidden="true">🏐</span></h1>
+<p>Monte sua equipe, execute a sequência correta e acompanhe a evolução do set.</p>
+</header>
+
+<section class="match-panel" aria-label="Placar da partida">
+<div class="score-card"><label class="score-label" for="nome-time-a">SEU TIME</label><input class="team-name" id="nome-time-a" value="Minha equipe" maxlength="24"><strong id="placar-time-a">0</strong><span>pontos</span></div>
+<div class="match-center"><span class="set-label">SET ATUAL</span><strong id="placar">0 × 0</strong><span id="status-partida">Partida em andamento</span></div>
+<div class="score-card score-away"><label class="score-label" for="nome-time-b">ADVERSÁRIO · CPU</label><input class="team-name" id="nome-time-b" value="Time adversário" maxlength="24"><strong id="placar-time-b">0</strong><span>pontos</span></div>
+</section>
+
+<div class="game-layout">
+<aside class="narration-column" aria-label="Informações da partida">
+<section class="result-panel" aria-live="polite"><div class="result-icon" aria-hidden="true">✦</div><div><span class="section-kicker">NARRAÇÃO</span><h2 id="resultado">Aguardando jogada...</h2><p id="detalhe-resultado">Escolha uma ação para começar o desafio.</p></div></section>
+<section class="cpu-action" aria-live="polite"><div class="cpu-action-icon" aria-hidden="true">🤖</div><div><span class="section-kicker">AÇÃO DA CPU</span><h2 id="cpu-jogada">A CPU ainda não jogou</h2><p id="cpu-detalhe">Clique em “Jogada da CPU” para ver a ação do adversário.</p></div></section>
+</aside>
+<section class="court-section">
+<div class="section-heading"><div><span class="section-kicker">FORMAÇÃO</span><h2>Quadra em jogo</h2></div><span class="rotation-badge">● Posição 1 inicia o saque</span></div>
 
 <div class="quadra-container">
-<div class="linha-rede">REDE DE VÔLEI</div>
+<div id="bola" class="bola" aria-label="Bola de vôlei" role="img">🏐</div>
+<div class="opponent-label"><span>CPU · ADVERSÁRIO</span><strong>QUADRA DE CIMA</strong></div>
+<div class="quadra quadra-adversaria" aria-label="Quadra do time adversário">
+<div class="posicao cpu-pos-4"><span class="number-pos">04</span><span class="label-pos">Ataque esquerdo</span></div>
+<div class="posicao cpu-pos-3"><span class="number-pos">03</span><span class="label-pos">Levantador / meio</span></div>
+<div class="posicao cpu-pos-2"><span class="number-pos">02</span><span class="label-pos">Ataque direito</span></div>
+<div class="posicao cpu-pos-5"><span class="number-pos">05</span><span class="label-pos">Defesa esquerda</span></div>
+<div class="posicao cpu-pos-6"><span class="number-pos">06</span><span class="label-pos">Defesa central</span></div>
+<div class="posicao cpu-pos-1"><span class="number-pos">01</span><span class="label-pos">Saque / defesa</span></div>
+</div>
+<div class="linha-rede"><span>REDE</span><span>ATAQUE</span></div>
+<div class="your-label"><span>SUA EQUIPE</span><strong>QUADRA DE BAIXO</strong></div>
 <div class="quadra">
 <div class="posicao pos-4">
-<span class="label-pos">Posição 4 (Ataque Esq.)</span>
+<span class="number-pos">04</span><span class="label-pos">Ataque esquerdo</span>
 <input type="text" id="pos4" value="Jogador 4">
 </div>
 <div class="posicao pos-3">
-<span class="label-pos">Posição 3 (Levantador / Meio)</span>
+<span class="number-pos">03</span><span class="label-pos">Levantador / meio</span>
 <input type="text" id="pos3" value="Jogador 3">
 </div>
 <div class="posicao pos-2">
-<span class="label-pos">Posição 2 (Ataque Dir.)</span>
+<span class="number-pos">02</span><span class="label-pos">Ataque direito</span>
 <input type="text" id="pos2" value="Jogador 2">
 </div>
 
 <div class="posicao pos-5">
-<span class="label-pos">Posição 5 (Defesa Esq.)</span>
+<span class="number-pos">05</span><span class="label-pos">Defesa esquerda</span>
 <input type="text" id="pos5" value="Jogador 5">
 </div>
 <div class="posicao pos-6">
-<span class="label-pos">Posição 6 (Defesa Meio)</span>
+<span class="number-pos">06</span><span class="label-pos">Defesa central</span>
 <input type="text" id="pos6" value="Jogador 6">
 </div>
 <div class="posicao pos-1">
-<span class="label-pos">Posição 1 (Saque)</span>
+<span class="number-pos">01</span><span class="label-pos">Saque / defesa</span>
 <input type="text" id="pos1" value="Jogador 1">
 </div>
 </div>
 </div>
+</section>
 
+<section class="play-panel">
+<div class="section-heading"><div><span class="section-kicker">CENTRAL DE COMANDO</span><h2>Escolha a próxima jogada</h2></div><span class="sequence-hint">Sequência: saque → defesa → levantamento → ataque</span></div>
 <div class="controles">
-<p>Escolha uma jogada:</p>
 <button onclick="sacar()">Saque</button>
 <button onclick="defender()">Defesa</button>
-<button onclick="levantar()" class="btn-levantar">Levantamento 🎯</button>
-<button onclick="atacar()">Ataque 🔥</button>
+<button onclick="levantar()" class="btn-levantar">Levantamento</button>
+<button onclick="atacar()" class="btn-ataque">Ataque</button>
 <button onclick="bloquear()">Bloqueio</button>
-<button onclick="fazerRodizio()" class="btn-rodizio">Fazer Rodízio 🔄</button>
+<button onclick="fazerRodizio()" class="btn-rodizio">Rodízio</button>
+<button onclick="jogadaCpu()" class="btn-cpu">Jogada da CPU</button>
+</div>
+</section>
 </div>
 
-<h2 id="resultado">Aguardando jogada...</h2>
-<h2 id="placar">Placar: 0</h2>
+<section class="guide-panel" aria-labelledby="guia-titulo">
+<div class="section-heading"><div><span class="section-kicker">GUIA RÁPIDO</span><h2 id="guia-titulo">Entenda o desafio</h2></div><span class="sequence-hint">Tudo o que você precisa saber</span></div>
+<div class="guide-grid">
+<article class="guide-item"><strong>1. Comece pelo saque</strong><p>O jogador na posição 1 coloca a bola em jogo. O saque reinicia a jogada.</p></article>
+<article class="guide-item"><strong>2. Faça a defesa</strong><p>A posição 5 recebe a bola e envia a defesa para o centro da quadra.</p></article>
+<article class="guide-item"><strong>3. Faça o levantamento</strong><p>A posição 3 prepara a bola para o atacante. Sem levantamento, o ataque não vale.</p></article>
+<article class="guide-item"><strong>4. Finalize com ataque</strong><p>A posição 4 ataca, marca um ponto e provoca o rodízio automático da equipe.</p></article>
+<article class="guide-item"><strong>Bloqueio</strong><p>A posição 2 protege a rede e fecha o caminho do ataque adversário.</p></article>
+<article class="guide-item"><strong>Rodízio</strong><p>A equipe gira no sentido horário. Quem estava na posição 2 assume o saque.</p></article>
+<article class="guide-item technique-attack"><strong>Técnicas de ataque</strong><p><b>Cortada:</b> ataque forte para o chão. <b>Largada:</b> toque suave por cima do bloqueio. <b>Explorada:</b> ataque que usa as mãos do bloqueador.</p></article>
+<article class="guide-item technique-defense"><strong>Técnicas de defesa</strong><p><b>Manchete:</b> recepção com os antebraços. <b>Defesa baixa:</b> proteção contra bolas rápidas. <b>Peixinho:</b> mergulho para salvar a bola.</p></article>
+</div>
+<div class="rules-strip"><strong>Regra do set:</strong> sua equipe vence ao chegar a 5 pontos. <strong>Atenção:</strong> qualquer time pode errar uma jogada e entregar um ponto. <strong>Dica:</strong> edite os nomes diretamente nos campos da quadra.</div>
+</section>
+</main>
 
 <script src="script.js"></script>
 </body>
